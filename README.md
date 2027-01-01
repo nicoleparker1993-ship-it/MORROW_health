@@ -29,7 +29,7 @@ Then open `http://localhost:8080`.
 
 If you publish under a project subfolder, the relative asset paths in this project are designed to work from that folder.
 
-## Included in this first build
+## Included in this build
 
 - Home, My Plan, My Progress and Profile
 - Food logging with calories and macros
@@ -44,12 +44,17 @@ If you publish under a project subfolder, the relative asset paths in this proje
 - Editable profile units and daily goals
 - Morrow heart mark and responsive styling
 
-## Important limitations in this first build
+## Current limitations
 
-This is a functional first implementation of the agreed blueprint, not a fully validated production release. It does not yet include full edit flows for every record, full recipe-to-shopping ingredient transfer, searchable historical records, complete weekly/monthly analytics, advanced goal progress, or comprehensive migration/version testing. Some forms and history views are intentionally basic.
+This is an integrated personal-tracking app build, not a fully validated production release. The visual refresh gives the app a more editorial Morrow identity and a quieter, simplified home screen. The existing tracker workflows and local data model are retained. It does not yet include full edit flows for every record, full recipe-to-shopping ingredient transfer, searchable historical records, complete weekly/monthly analytics, advanced goal progress, or comprehensive migration/version testing. Some forms and history views are intentionally basic.
 
 All data is stored in the browser on the device. There is no cloud sync, backup or export. Clearing browser/site data or losing the device can permanently remove records. Test with non-important sample data first.
 
 ## Data and privacy
 
 No account or external backend is required. Google Fonts are loaded from the web when available; the app's core interface remains usable if the font request is unavailable.
+
+
+## Updating an existing repository
+
+Upload and commit the contents of this ZIP to the repository root, replacing the matching existing files and folders. Keep `index.html`, `manifest.webmanifest`, `service-worker.js`, `src/`, and `icons/` at the root level. The service-worker cache is versioned `morrow-v2` so the browser can pick up the refreshed assets after deployment. Existing IndexedDB data uses the same database name and schema and is not intentionally cleared by this visual update.

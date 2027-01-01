@@ -59,16 +59,37 @@ function setType(type){$("#entryForm").dataset.type=type;}
 async function records(store){return (await all(store)).filter(x=>x.date===selectedDate);}
 function total(arr,key){return arr.reduce((s,x)=>s+num(x[key]),0);}
 async function renderHome(){
- const food=await records("food"),water=await records("water"),move=await records("movement"),logs=await records("medLogs");
+ const food=await records("food"),water=await records("water"),move=await records("movement");
  const profile=(await all("profile"))[0]||{};const name=profile.name||"there";
+ const day=new Date(selectedDate+"T12:00:00");
+ const dayNumber=day.toLocaleDateString("en-AU",{day:"numeric"});
+ const month=day.toLocaleDateString("en-AU",{month:"short"});
+ const today=selectedDate===localDate();
  const cals=total(food,"calories"),ml=total(water,"amount"),mins=total(move,"duration");
- screen.innerHTML=`<div class="greeting"><div class="eyebrow">A LITTLE SPACE FOR YOU</div><h1>Hello, ${esc(name)}.</h1><p>${dateLabel(selectedDate)}</p></div>
- <div class="hero"><h2>Your journey.<br>Your pace.</h2><p>A little progress, a little care, one day at a time.</p><div class="hero-actions"><button class="btn" data-quick="food">＋ Quick add</button><button class="btn secondary" data-page="plan">View my plan</button></div></div>
- ${calendar()}
- <div class="section-head"><div><h2>Today's highlights</h2><p>A gentle snapshot of your day.</p></div></div>
- <div class="stat-row"><div class="stat"><strong>${cals}</strong><span>Food calories</span></div><div class="stat"><strong>${ml} ml</strong><span>Water</span></div><div class="stat"><strong>${mins} min</strong><span>Movement</span></div></div>
+ screen.innerHTML=`
+ <div class="home-intro">
+  <div><div class="eyebrow">A LITTLE SPACE FOR YOU</div><h1>Hello, ${esc(name)}.</h1><p>${today?"A fresh little beginning.":dateLabel(selectedDate)}</p></div>
+  <div class="date-note"><strong>${dayNumber}</strong>${month}</div>
+ </div>
+ <section class="hero">
+  <div class="eyebrow">YOUR JOURNEY · YOUR PACE</div>
+  <h2>Make room for<br>what matters.</h2>
+  <p>Small moments of care count, too.</p>
+  <div class="hero-actions"><button class="btn" data-page="plan">Open my day <span aria-hidden="true">↗</span></button></div>
+ </section>
+ <section class="home-next">
+  <div class="next-copy"><div class="eyebrow">A GENTLE CHECK-IN</div><h3>How are you feeling today?</h3><p>Start wherever you are. There is no catching up.</p></div>
+  <button class="round-arrow" data-page="plan" aria-label="Open daily plan">↗</button>
+ </section>
  <div class="section-head"><div><h2>Your spaces</h2><p>Choose what you'd like to check in with.</p></div></div>
- <div class="grid">${tile("🥑","Food & Nutrition","Meals and nourishment","food")}${tile("🍓","My Kitchen","Recipes and shopping","kitchen")}${tile("💧","Water","A little hydration","water")}${tile("💊","My Care","Medication tracking","care")}${tile("🌿","Movement","Move in your own way","movement")}${tile("♡","My Body","Your body, your progress","body")}</div>`;
+ <div class="home-links">
+  <button class="home-link" data-page="food"><span class="link-symbol">🥑</span><span><strong>Food & Nutrition</strong><small>${cals?`${cals} kcal logged`:"Meals and nourishment"}</small></span></button>
+  <button class="home-link" data-page="water"><span class="link-symbol">💧</span><span><strong>Water</strong><small>${ml?`${ml} ml today`:"A little hydration"}</small></span></button>
+  <button class="home-link" data-page="movement"><span class="link-symbol">🌿</span><span><strong>Movement</strong><small>${mins?`${mins} minutes today`:"Move in your own way"}</small></span></button>
+  <button class="home-link" data-page="care"><span class="link-symbol">✳</span><span><strong>My Care</strong><small>Medication check-in</small></span></button>
+  <button class="home-link" data-page="kitchen"><span class="link-symbol">🍓</span><span><strong>My Kitchen</strong><small>Recipes and shopping</small></span></button>
+  <button class="home-link" data-page="body"><span class="link-symbol">♡</span><span><strong>My Body</strong><small>Your progress, your way</small></span></button>
+ </div>`;
 }
 async function renderPlan(){screen.innerHTML=`${header("My Plan","Your daily spaces, all in one place.","✦")}${calendar()}<div class="grid">${tile("🥑","Food & Nutrition","Track meals and macros","food")}${tile("🍓","My Kitchen","Recipes and shopping lists","kitchen")}${tile("💧","Water","Track your daily intake","water")}${tile("💊","My Care","Medication log","care")}${tile("🌿","Movement","Record your activity","movement")}${tile("♡","My Body","Weight and measurements","body")}</div>`;}
 async function renderFood(){const a=await records("food"),cal=total(a,"calories"),p=total(a,"protein"),c=total(a,"carbs"),fat=total(a,"fat");const groups=["Breakfast","Lunch","Dinner","Snacks"];
